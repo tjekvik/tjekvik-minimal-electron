@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>Page cannot be loaded</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+      font-family: system-ui, sans-serif; color: #222; background: #fff; text-align: center; padding: 0 48px;
+    }
+    h1 { font-size: 40px; margin: 0; }
+    p { font-size: 22px; margin: 0; color: #555; word-break: break-all; }
+    button {
+      font-size: 28px; padding: 20px 56px; border: 0; border-radius: 12px;
+      background: #222; color: #fff; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>The page cannot be loaded</h1>
+  <p id="detail"></p>
+  <button id="reload" type="button">Reload</button>
+  <script>
+    const q = new URLSearchParams(location.search);
+    document.getElementById('detail').textContent = [q.get('url'), q.get('error')].filter(Boolean).join(' — ');
+    document.getElementById('reload').addEventListener('click', () => {
+      location.href = q.get('start');
+    });
+  </script>
+</body>
+</html>

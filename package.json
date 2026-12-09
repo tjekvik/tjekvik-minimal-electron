@@ -1,0 +1,41 @@
+{
+  "name": "tjekvik-minimal-electron",
+  "productName": "tjekvik-minimal-electron",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal Electron kiosk app that shows a configured URL and sends a serial header on every request.",
+  "main": "main.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "electron .",
+    "start:kiosk": "electron . --kiosk",
+    "dist": "electron-builder --linux AppImage --x64 && node package-tar.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.3.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.tjekvik.minimalelectron",
+    "productName": "tjekvik-minimal-electron",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "config.json",
+      "error.html",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "executableName": "tjekvik-minimal-electron",
+      "artifactName": "${productName}-${version}-x86_64.${ext}"
+    }
+  }
+}
